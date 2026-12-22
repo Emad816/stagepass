@@ -25,6 +25,11 @@ public class ConcertService {
         return concertRepository.findById(id);
     }
 
+    public List<Concert> getConcertsByArtist(Long id) {
+
+        return concertRepository.findByArtistId(id);
+    }
+
     public Concert createConcert(Concert concert) {
         return concertRepository.save(concert);
     }

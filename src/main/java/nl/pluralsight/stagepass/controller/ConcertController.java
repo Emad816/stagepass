@@ -34,6 +34,11 @@ public class ConcertController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    @GetMapping("/artist/{id}")
+    public ResponseEntity<List<Concert>> getConcertsByArtist(@PathVariable Long id) {
+        return ResponseEntity.ok(concertService.getConcertsByArtist(id));
+    }
+
     @PostMapping
     public ResponseEntity<Concert> createConcert(@RequestBody Concert concert) {
         Concert created = concertService.createConcert(concert);

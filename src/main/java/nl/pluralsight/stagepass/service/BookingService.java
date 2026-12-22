@@ -48,7 +48,16 @@ public class BookingService {
         booking.setBookingDate(LocalDate.now());
         booking.setConcert(concert);
 
-        return bookingRepository.save(booking);
+
+        // Check if seats are available before booking
+        if (concert.getAvailableSeats() >= booking.getNumberOfTickets()) {
+            concert.setAvailableSeats(concert.getAvailableSeats() - booking.getNumberOfTickets());
+            return bookingRepository.save(booking);
+        }else {
+            throw new InsufficientSeatsException("Not enough seats available");
+        }
+
+
     }
 
     public boolean cancelBooking(Long id) {
